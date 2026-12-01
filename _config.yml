@@ -1,0 +1,23 @@
+title: FY27 Monthly Accomplishments
+owner: Sakib Rahman · BNL NPPS
+description: Monthly highlights for the Geant4 LDRD, the PanDA LDRD and ePIC production operations.
+baseurl: /Monthly-Accomplisment-Tracker-BNL-FY27
+
+# Project columns, in display order. Each month file fills these keys.
+projects:
+  - key: g4
+    name: Geant4 LDRD
+    legend: "Geant4 LDRD: CAD vs Geant4 geometry validation"
+  - key: panda
+    name: PanDA LDRD
+    legend: "PanDA LDRD: bamboo code maps for ePIC"
+  - key: ops
+    name: ePIC Ops
+    legend: "ePIC Ops: production system and samples"
+
+collections:
+  months:
+    output: false
+
+exclude:
+  - README.md

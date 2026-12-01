@@ -1,0 +1,55 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+{% assign months = site.months | sort: "month" | reverse %}
+<div class="wrap">
+  <header>
+    <div class="eyebrow">{{ site.owner }}</div>
+    <h1>{{ site.title }}</h1>
+    <p class="lede">{{ site.description }}</p>
+    <div class="legend">
+      {% for p in site.projects %}<span class="{{ p.key }}"><i></i>{{ p.legend }}</span>{% endfor %}
+    </div>
+    <nav class="jump" aria-label="Months">
+      {% for m in months %}<a href="#{{ m.month }}">{{ m.title }}</a>{% endfor %}
+    </nav>
+  </header>
+
+  {% for m in months %}
+  <section class="month" id="{{ m.month }}" aria-labelledby="{{ m.month }}-h">
+    <div class="month-head"><h2 id="{{ m.month }}-h">{{ m.title }}</h2><p>{{ m.summary }}</p></div>
+    {% if m.stats %}
+    <div class="stats">
+      {% for s in m.stats %}<div class="stat {{ s.project }}"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="cols">
+      {% for p in site.projects %}{% assign proj = m.projects[p.key] %}{% if proj %}
+      <article class="proj {{ p.key }}">
+        <h3>{{ p.name }}</h3>{% if proj.sub %}<p class="sub">{{ proj.sub }}</p>{% endif %}
+        <p class="headline">{{ proj.headline | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+        <ul>
+          {% for item in proj.items %}<li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <footer>Source: weekly meeting log. Last updated {{ site.time | date: "%-d %B %Y" }}.</footer>
+</div>
+</body>
+</html>

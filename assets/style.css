@@ -1,0 +1,56 @@
+/* Layout: one band per month (newest first); each band = headline stats strip + one column per project, colored by project */
+:root {
+  --bg: #f4f5f7; --surface: #ffffff; --fg: #17202b; --muted: #5b6676; --line: #dce0e6;
+  --g4: #2e7d5b; --panda: #5b4bb0; --ops: #1f6f8b;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10151c; --surface: #17202a; --fg: #e5e9ef; --muted: #98a3b3; --line: #29333f;
+    --g4: #6cc59a; --panda: #a593f0; --ops: #5fb3cf; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: grid; gap: 6px; margin-bottom: 20px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 5vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 70ch; margin: 4px 0 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.jump a { font-family: var(--mono); font-size: 12.5px; color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--surface); }
+.jump a:hover, .jump a:focus-visible { border-color: var(--ops); outline: none; }
+.month { margin-top: 36px; display: grid; gap: 14px; scroll-margin-top: 16px; }
+.month-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.month-head h2 { font-family: var(--display); font-size: 26px; font-weight: 600; margin: 0; }
+.month-head p { margin: 0; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stat { background: var(--surface); padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.stat b { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--c); }
+.stat span { color: var(--muted); font-size: 13px; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.proj h3 { margin: 0; font-family: var(--display); font-size: 17px; font-weight: 600; }
+.proj .sub { margin: -6px 0 0; font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+.proj .headline { margin: 0; font-weight: 500; }
+ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+li { padding-left: 15px; position: relative; font-size: 14.5px; }
+li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+code { font-family: var(--mono); font-size: 12.5px; }
+.g4 { --c: var(--g4); } .panda { --c: var(--panda); } .ops { --c: var(--ops); }
+footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media print {
+  :root { --bg: #fff; --surface: #fff; color-scheme: light; }
+  .jump { display: none; }
+  .month { break-inside: avoid-page; }
+  .proj { break-inside: avoid; }
+}
