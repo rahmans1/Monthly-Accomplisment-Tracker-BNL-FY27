@@ -28,9 +28,8 @@ stats:                 # up to four; project is g4, panda or ops
 projects:
   g4:
     sub: short context line
-    headline: One sentence.
-    items:
-      - One result per line. `code` and *emphasis* render.
+    items:              # milestones only, two to four per project
+      - One milestone per line. `code` and *emphasis* render.
   panda: ...
   ops: ...
 ---

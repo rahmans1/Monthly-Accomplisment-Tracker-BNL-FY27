@@ -38,7 +38,7 @@ layout: null
       {% for p in site.projects %}{% assign proj = m.projects[p.key] %}{% if proj %}
       <article class="proj {{ p.key }}">
         <h3>{{ p.name }}</h3>{% if proj.sub %}<p class="sub">{{ proj.sub }}</p>{% endif %}
-        <p class="headline">{{ proj.headline | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+        {% if proj.headline %}<p class="headline">{{ proj.headline | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endif %}
         <ul>
           {% for item in proj.items %}<li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
           {% endfor %}
